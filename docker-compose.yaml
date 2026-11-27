@@ -1,0 +1,21 @@
+services:
+  jenkins:
+    build: .
+    container_name: my_marvin
+    network_mode: "bridge"
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    env_file:
+      - .env
+    environment:
+      - USER_CHOCOLATEEN_PASSWORD=${USER_CHOCOLATEEN_PASSWORD}
+      - USER_VAUGIE_G_PASSWORD=${USER_VAUGIE_G_PASSWORD}
+      - USER_I_DONT_KNOW_PASSWORD=${USER_I_DONT_KNOW_PASSWORD}
+      - USER_NASSO_PASSWORD=${USER_NASSO_PASSWORD}
+    volumes:
+      - ./my_marvin.yml:/var/jenkins_home/casc_configs/my_marvin.yml:ro
+      - ./job_dsl.groovy:/var/jenkins_home/casc_configs/job_dsl.groovy:ro
+
+volumes:
+  jenkins_home:
